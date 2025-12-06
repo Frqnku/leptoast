@@ -1,0 +1,14 @@
+[package]
+name = "leptoast"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gloo-timers = "0.3.0"
+leptos = { version = "0.8.14", features = ["csr", "ssr"] }
+
+[features]
+csr = []
+
+[lib]
+crate-type = ["lib"]
