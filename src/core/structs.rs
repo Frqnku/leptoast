@@ -1,9 +1,8 @@
-use leptos::html::S;
-
-use crate::core::utils::generate_toast_id;
+use super::utils::generate_toast_id;
+use leptos::{prelude::RwSignal, web_sys::js_sys};
 
 #[derive(Clone, Copy, Debug)]
-enum ToastType {
+pub enum ToastType {
     Success,
     Error,
     Loading,
@@ -64,6 +63,7 @@ impl AriaLive {
     }
 }
 
+#[derive(Clone, Copy, Debug)]
 pub struct AriaProps {
     pub role: AriaRole,
     pub live: AriaLive,
@@ -78,6 +78,7 @@ impl Default for AriaProps {
     }
 }
 
+#[derive(Clone, Debug)]
 pub struct Toast {
     pub toast_type: ToastType,
     pub id: u32,
@@ -88,8 +89,8 @@ pub struct Toast {
     pub aria_props: AriaProps,
     pub inline_css: String,
     pub class_name: String,
-    pub created_at: std::time::Instant,
-    pub visible: bool,
+    pub created_at: f64,
+    pub visible: RwSignal<bool>,
 }
 
 impl Default for Toast {
@@ -104,8 +105,8 @@ impl Default for Toast {
             aria_props: AriaProps::default(),
             inline_css: String::new(),
             class_name: String::new(),
-            created_at: std::time::Instant::now(),
-            visible: true,
+            created_at: js_sys::Date::now(),
+            visible: RwSignal::new(true),
         }
     }
 }
@@ -163,13 +164,13 @@ impl Toast {
         self
     }
 
-    pub fn inline_css(mut self, inline_css: String) -> Self {
-        self.inline_css = inline_css;
+    pub fn inline_css(mut self, inline_css: impl Into<String>) -> Self {
+        self.inline_css = inline_css.into();
         self
     }
 
-    pub fn class_name(mut self, class_name: String) -> Self {
-        self.class_name = class_name;
+    pub fn class_name(mut self, class_name: impl Into<String>) -> Self {
+        self.class_name = class_name.into();
         self
     }
 }
