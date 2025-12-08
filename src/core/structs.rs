@@ -19,7 +19,7 @@ pub enum ToastPosition {
 }
 
 impl ToastPosition {
-    fn as_str(&self) -> &'static str {
+    pub fn as_str(&self) -> &'static str {
         match self {
             ToastPosition::TopLeft => "top-left",
             ToastPosition::TopCenter => "top-center",
@@ -38,7 +38,7 @@ pub enum AriaRole {
 }
 
 impl AriaRole {
-    fn as_str(&self) -> &'static str {
+    pub fn as_str(&self) -> &'static str {
         match self {
             AriaRole::Alert => "alert",
             AriaRole::Status => "status",
@@ -54,7 +54,7 @@ pub enum AriaLive {
 }
 
 impl AriaLive {
-    fn as_str(&self) -> &'static str {
+    pub fn as_str(&self) -> &'static str {
         match self {
             AriaLive::Off => "off",
             AriaLive::Polite => "polite",
